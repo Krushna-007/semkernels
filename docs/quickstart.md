@@ -22,7 +22,7 @@ print("accuracy:", model.score(test.data[:300], test.target[:300]))
 ```
 
 A runnable version is in
-[`examples/quickstart.py`](https://github.com/nikhilvc1990/semkernels/blob/main/examples/quickstart.py).
+[`examples/quickstart.py`](https://github.com/nikhilvc1990/semkernels/blob/master/examples/quickstart.py).
 
 ## The three methods
 

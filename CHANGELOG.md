@@ -20,7 +20,8 @@ All notable changes are listed here. The format follows
 - Test coverage reporting, a lint job, tests on Linux, macOS and Windows and on
   Python 3.10-3.13, and a package build check (`python -m build` + `twine check`).
 - Release workflow that publishes to PyPI through trusted publishing when a
-  GitHub release is published.
+  GitHub release is published (the tag must match the package version), and
+  to TestPyPI when run by hand.
 - Draft JOSS paper (`paper/paper.md`) and a runnable example.
 - Docstrings for every public function; `TextKernel` parameters documented in
   numpydoc form.

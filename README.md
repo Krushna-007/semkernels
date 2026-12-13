@@ -2,8 +2,8 @@
 
 [![tests](https://github.com/nikhilvc1990/semkernels/actions/workflows/tests.yml/badge.svg)](https://github.com/nikhilvc1990/semkernels/actions/workflows/tests.yml)
 [![docs](https://github.com/nikhilvc1990/semkernels/actions/workflows/docs.yml/badge.svg)](https://nikhilvc1990.github.io/semkernels/)
-[![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
-[![Python 3.10-3.13](https://img.shields.io/badge/python-3.10--3.13-blue.svg)](pyproject.toml)
+[![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](https://github.com/nikhilvc1990/semkernels/blob/master/LICENSE)
+[![Python 3.10-3.13](https://img.shields.io/badge/python-3.10--3.13-blue.svg)](https://github.com/nikhilvc1990/semkernels/blob/master/pyproject.toml)
 
 Kernel methods for semantic text analysis in one installable Python package.
 It brings together the three kernel families from the research of
@@ -60,7 +60,7 @@ Once the package is released on PyPI, `pip install semkernels` will work too.
 The user guide and API reference are built with Sphinx from `docs/`
 (`pip install ".[docs]" && sphinx-build -b html docs docs/_build/html`) and
 published at <https://nikhilvc1990.github.io/semkernels/> once GitHub Pages is
-enabled. A runnable example is in [`examples/quickstart.py`](examples/quickstart.py).
+enabled. A runnable example is in [`examples/quickstart.py`](https://github.com/nikhilvc1990/semkernels/blob/master/examples/quickstart.py).
 
 ## Quick start
 
@@ -212,14 +212,14 @@ measured too.
 ## Contributing
 
 Bug reports, feature requests and pull requests are welcome; see
-[CONTRIBUTING.md](CONTRIBUTING.md). Everyone taking part is expected to follow
-the [code of conduct](CODE_OF_CONDUCT.md). Changes are listed in
-[CHANGELOG.md](CHANGELOG.md).
+[CONTRIBUTING.md](https://github.com/nikhilvc1990/semkernels/blob/master/CONTRIBUTING.md). Everyone taking part is expected to follow
+the [code of conduct](https://github.com/nikhilvc1990/semkernels/blob/master/CODE_OF_CONDUCT.md). Changes are listed in
+[CHANGELOG.md](https://github.com/nikhilvc1990/semkernels/blob/master/CHANGELOG.md).
 
 ## Citing
 
 If you use `semkernels`, please cite the paper(s) of the method(s) you use.
-[CITATION.cff](CITATION.cff) has the details, and GitHub's "Cite this repository"
+[CITATION.cff](https://github.com/nikhilvc1990/semkernels/blob/master/CITATION.cff) has the details, and GitHub's "Cite this repository"
 button gives BibTeX.
 
 * N. V. Chandran, V. S. Anoop, S. Asharaf. TopicStriKer: A topic kernels-powered
@@ -236,4 +236,4 @@ button gives BibTeX.
 
 ## License
 
-BSD 3-Clause; see [LICENSE](LICENSE).
+BSD 3-Clause; see [LICENSE](https://github.com/nikhilvc1990/semkernels/blob/master/LICENSE).

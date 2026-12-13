@@ -2,7 +2,7 @@ name: docs
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
   workflow_dispatch:
 
@@ -32,7 +32,7 @@ jobs:
   deploy:
     # GitHub Pages on a private repository needs a paid plan; on a public repo
     # enable Pages with source "GitHub Actions" in the repository settings.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     needs: build
     runs-on: ubuntu-latest
     continue-on-error: true

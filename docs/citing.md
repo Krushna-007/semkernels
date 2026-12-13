@@ -2,7 +2,7 @@
 
 If you use `semkernels`, please cite the paper(s) for the method(s) you use.
 A machine-readable citation is in
-[`CITATION.cff`](https://github.com/nikhilvc1990/semkernels/blob/main/CITATION.cff);
+[`CITATION.cff`](https://github.com/nikhilvc1990/semkernels/blob/master/CITATION.cff);
 GitHub's "Cite this repository" button reads it.
 
 - **Topic String Kernels.** N. V. Chandran, V. S. Anoop, S. Asharaf.
