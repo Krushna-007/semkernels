@@ -57,7 +57,7 @@ Homepage = "https://github.com/nikhilvc1990/semkernels"
 Documentation = "https://nikhilvc1990.github.io/semkernels/"
 Source = "https://github.com/nikhilvc1990/semkernels"
 Issues = "https://github.com/nikhilvc1990/semkernels/issues"
-Changelog = "https://github.com/nikhilvc1990/semkernels/blob/main/CHANGELOG.md"
+Changelog = "https://github.com/nikhilvc1990/semkernels/blob/master/CHANGELOG.md"
 
 [project.scripts]
 semkernels = "semkernels.cli:main"

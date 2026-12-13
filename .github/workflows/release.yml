@@ -1,12 +1,21 @@
 name: release
 
-# Publishes to PyPI only when a GitHub release is published. Uses PyPI trusted
-# publishing: before the first release, add this repository and the
-# "release.yml" workflow as a trusted publisher on pypi.org (environment "pypi").
+# Builds the sdist and wheel and publishes them with PyPI trusted publishing
+# (no API token is stored in the repository).
+#
+# * Publishing a GitHub release (tag vX.Y.Z) uploads to PyPI, using the
+#   "pypi" environment. The tag must match the version in pyproject.toml.
+# * Running this workflow by hand (Actions > release > Run workflow) uploads
+#   to TestPyPI, using the "testpypi" environment. Use it as a dry run.
+#
+# One-time setup: add a trusted publisher on pypi.org (environment "pypi") and
+# on test.pypi.org (environment "testpypi"), both with owner "nikhilvc1990",
+# repository "semkernels" and workflow "release.yml".
 
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,12 +31,47 @@ jobs:
       - run: pip install build twine
       - run: python -m build
       - run: twine check --strict dist/*
+      - name: Check the release tag matches the package version
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          if [ "${TAG#v}" != "$version" ]; then
+            echo "::error::Release tag $TAG does not match pyproject.toml version $version"
+            exit 1
+          fi
+      - name: Smoke-test the wheel
+        run: |
+          python -m venv /tmp/smoke
+          /tmp/smoke/bin/pip install dist/*.whl
+          /tmp/smoke/bin/python -c "import semkernels; print(semkernels.__version__)"
+          /tmp/smoke/bin/semkernels --help
       - uses: actions/upload-artifact@v4
         with:
           name: dist
           path: dist/
 
-  publish:
+  publish-testpypi:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/semkernels
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  publish-pypi:
+    if: github.event_name == 'release'
     needs: build
     runs-on: ubuntu-latest
     environment:
