@@ -1,0 +1,41 @@
+{
+  "name": "stk-topic",
+  "description": "Semantic Text Kernels with the paper's topic-space reduction: gensim LDA (200 topics, 30 passes) on the training split, tau 0.05, top-30 words, fallback to the most probable topic. Needs semkernels[gensim].",
+  "kernel": {
+    "method": "stk",
+    "preprocess": "stk",
+    "text_kernel": "jc",
+    "topic_reduction": true,
+    "n_topics": 200,
+    "n_top_words": 30,
+    "mu": 0.05,
+    "lda_backend": "gensim",
+    "lda_params": {
+      "passes": 30,
+      "iterations": 50
+    }
+  },
+  "classifier": {
+    "type": "svm",
+    "C": 1.0
+  },
+  "cv": {
+    "folds": 5,
+    "seed": 42,
+    "scoring": "f1_weighted"
+  },
+  "tuning": {
+    "cv": 5,
+    "scoring": "f1_weighted",
+    "param_grid": {
+      "kernel__text_kernel": [
+        "sk",
+        "ssk",
+        "jc"
+      ],
+      "clf__C": [
+        1.0
+      ]
+    }
+  }
+}

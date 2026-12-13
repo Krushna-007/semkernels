@@ -1,0 +1,43 @@
+{
+  "name": "topicstriker-20ng",
+  "description": "TopicStriKer paper settings for 20ng: 200 LDA topics, 200 words per topic, mu 0.05, 300 Gibbs sweeps, Harry text-example kernel parameters, LibSVM C-SVC C=1, 10-fold CV.",
+  "kernel": {
+    "method": "tsk",
+    "preprocess": "topicstriker",
+    "n_topics": 200,
+    "n_top_words": 200,
+    "mu": 0.05,
+    "lda_params": {
+      "n_iter": 300,
+      "alpha": 0.1,
+      "beta": 0.01
+    },
+    "text_kernel": "ssk",
+    "kernel_preset": "harry-example"
+  },
+  "classifier": {
+    "type": "svm",
+    "C": 1.0
+  },
+  "cv": {
+    "folds": 10,
+    "seed": 0,
+    "scoring": "accuracy"
+  },
+  "tuning": {
+    "cv": 5,
+    "scoring": "accuracy",
+    "param_grid": {
+      "kernel__text_kernel": [
+        "sk",
+        "ssk",
+        "dsk",
+        "wdk",
+        "wk"
+      ],
+      "clf__C": [
+        1.0
+      ]
+    }
+  }
+}

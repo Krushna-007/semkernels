@@ -1,0 +1,84 @@
+2125 documents
+{"label": "TSK SK (with TM)", "group": "tsk-with", "key": "sk", "accuracy": 0.9567122862963947, "accuracy_std": 0.008586251853855566, "f1_macro": 0.9555396763872629, "f1_weighted": 0.9565486614791483, "time_s": 95.531920277}
+{"label": "SK (without TM)", "group": "tsk-without", "key": "sk", "accuracy": 0.9430529719195677, "accuracy_std": 0.010853531783229212, "f1_macro": 0.9420643999748968, "f1_weighted": 0.9429780695254207, "time_s": 25.301258866000012}
+{"label": "TSK SSK (with TM)", "group": "tsk-with", "key": "ssk", "accuracy": 0.9581251660908849, "accuracy_std": 0.008220583929868058, "f1_macro": 0.9569312575862995, "f1_weighted": 0.9579572123420652, "time_s": 100.93750648600002}
+{"label": "SSK (without TM)", "group": "tsk-without", "key": "ssk", "accuracy": 0.9444636371689257, "accuracy_std": 0.011320402082432264, "f1_macro": 0.9436666370675368, "f1_weighted": 0.9444221892501256, "time_s": 41.17140020400001}
+{"label": "TSK WDK (with TM)", "group": "tsk-with", "key": "wdk", "accuracy": 0.9270661706085571, "accuracy_std": 0.012267537474254511, "f1_macro": 0.9247481286230835, "f1_weighted": 0.9266780691181588, "time_s": 88.92761177300002}
+{"label": "WDK (without TM)", "group": "tsk-without", "key": "wdk", "accuracy": 0.6776729559748428, "accuracy_std": 0.01752128739798402, "f1_macro": 0.6106926764278869, "f1_weighted": 0.6338828103065292, "time_s": 8.925303980000024}
+{"label": "TSK DSK (with TM)", "group": "tsk-with", "key": "dsk", "accuracy": 0.9599920276375233, "accuracy_std": 0.012515229819493545, "f1_macro": 0.9589272466205019, "f1_weighted": 0.9599101801873958, "time_s": 101.14296109399999}
+{"label": "DSK (without TM)", "group": "tsk-without", "key": "dsk", "accuracy": 0.9599986712729205, "accuracy_std": 0.01248730552865876, "f1_macro": 0.9588876022452958, "f1_weighted": 0.9600228865917739, "time_s": 75.75924778900003}
+{"label": "TSK WK (with TM)", "group": "tsk-with", "key": "wk", "accuracy": 0.9689299317920099, "accuracy_std": 0.007692757327332262, "f1_macro": 0.967962550836267, "f1_weighted": 0.9689064132724395, "time_s": 89.70108660699998}
+{"label": "WK (without TM)", "group": "tsk-without", "key": "wk", "accuracy": 0.9769377269908762, "accuracy_std": 0.0077281228692373536, "f1_macro": 0.9760596719812739, "f1_weighted": 0.9768917150863116, "time_s": 9.59034289300007}
+{"label": "TF-IDF cosine", "group": "baseline", "key": "tfidf", "accuracy": 0.9783528213304986, "accuracy_std": 0.00871399309671369, "f1_macro": 0.9775395586400917, "f1_weighted": 0.9782756847325326, "time_s": 10.16938002500001}
+{"label": "STK JC + Word2Vec", "group": "stk", "key": "jc", "accuracy": 0.967993179200992, "accuracy_std": 0.008133449060208645, "f1_macro": 0.9667248823369305, "f1_weighted": 0.9680279167705861, "time_s": 62.213071814000045}
+{"label": "STK SSK + Word2Vec", "group": "stk", "key": "ssk", "accuracy": 0.9665780848613693, "accuracy_std": 0.011641776771402526, "f1_macro": 0.9648449727214038, "f1_weighted": 0.9666196091660693, "time_s": 87.41088480099995}
+{"label": "Word2Vec cosine", "group": "baseline", "key": "w2v", "accuracy": 0.9571684825936753, "accuracy_std": 0.011850094737332714, "f1_macro": 0.9546432837092264, "f1_weighted": 0.9572183281945212, "time_s": 55.974234695000064}
+{"label": "TWK Base (40 topics)", "group": "twk", "key": "base", "accuracy": 0.964226237930729, "accuracy_std": 0.01510036993447033, "f1_macro": 0.9636125571219167, "f1_weighted": 0.9641384197318107, "time_s": 88.72609409600011}
+{"label": "TWK Word2Vec (40 topics)", "group": "twk", "key": "w2v", "accuracy": 0.9707990078837806, "accuracy_std": 0.014911860288107337, "f1_macro": 0.9698657042068671, "f1_weighted": 0.9708009003659624, "time_s": 225.6066813729999}
+{"label": "Mixed: TSK SSK + TF-IDF + TWK term", "group": "mixed", "key": "mix", "accuracy": 0.9741008946762335, "accuracy_std": 0.009280308935961937, "f1_macro": 0.9733219879402117, "f1_weighted": 0.9740434686587826, "time_s": 103.01117091800006}
+[tune] {'kernel__embedding': None, 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'sk', 'clf__C': 0.1} -> 0.4786 (11s)
+[tune] {'kernel__embedding': None, 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'sk', 'clf__C': 1.0} -> 0.9398 (11s)
+[tune] {'kernel__embedding': None, 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'sk', 'clf__C': 10.0} -> 0.9402 (11s)
+[tune] {'kernel__embedding': None, 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'ssk', 'clf__C': 0.1} -> 0.4786 (31s)
+[tune] {'kernel__embedding': None, 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'ssk', 'clf__C': 1.0} -> 0.9412 (31s)
+[tune] {'kernel__embedding': None, 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'ssk', 'clf__C': 10.0} -> 0.9431 (31s)
+[tune] {'kernel__embedding': None, 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'jc', 'clf__C': 0.1} -> 0.8649 (37s)
+[tune] {'kernel__embedding': None, 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'jc', 'clf__C': 1.0} -> 0.9741 (37s)
+[tune] {'kernel__embedding': None, 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'jc', 'clf__C': 10.0} -> 0.9755 (37s)
+[tune] {'kernel__embedding': 'tfidf', 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'sk', 'clf__C': 0.1} -> 0.7591 (50s)
+[tune] {'kernel__embedding': 'tfidf', 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'sk', 'clf__C': 1.0} -> 0.9779 (50s)
+[tune] {'kernel__embedding': 'tfidf', 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'sk', 'clf__C': 10.0} -> 0.9779 (50s)
+[tune] {'kernel__embedding': 'tfidf', 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'ssk', 'clf__C': 0.1} -> 0.7595 (69s)
+[tune] {'kernel__embedding': 'tfidf', 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'ssk', 'clf__C': 1.0} -> 0.9774 (69s)
+[tune] {'kernel__embedding': 'tfidf', 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'ssk', 'clf__C': 10.0} -> 0.9779 (69s)
+[tune] {'kernel__embedding': 'tfidf', 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'jc', 'clf__C': 0.1} -> 0.9247 (76s)
+[tune] {'kernel__embedding': 'tfidf', 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'jc', 'clf__C': 1.0} -> 0.9798 (76s)
+[tune] {'kernel__embedding': 'tfidf', 'kernel__method': 'custom', 'kernel__preprocess': 'topicstriker', 'kernel__text_kernel': 'jc', 'clf__C': 10.0} -> 0.9798 (76s)
+[tune] {'kernel__method': 'tsk', 'kernel__n_topics': 20, 'kernel__text_kernel': 'sk', 'clf__C': 0.1} -> 0.5656 (106s)
+[tune] {'kernel__method': 'tsk', 'kernel__n_topics': 20, 'kernel__text_kernel': 'sk', 'clf__C': 1.0} -> 0.9567 (106s)
+[tune] {'kernel__method': 'tsk', 'kernel__n_topics': 20, 'kernel__text_kernel': 'sk', 'clf__C': 10.0} -> 0.9581 (106s)
+[tune] {'kernel__method': 'tsk', 'kernel__n_topics': 20, 'kernel__text_kernel': 'ssk', 'clf__C': 0.1} -> 0.5760 (137s)
+[tune] {'kernel__method': 'tsk', 'kernel__n_topics': 20, 'kernel__text_kernel': 'ssk', 'clf__C': 1.0} -> 0.9595 (137s)
+[tune] {'kernel__method': 'tsk', 'kernel__n_topics': 20, 'kernel__text_kernel': 'ssk', 'clf__C': 10.0} -> 0.9600 (137s)
+[tune] {'kernel__method': 'tsk', 'kernel__n_topics': 40, 'kernel__text_kernel': 'sk', 'clf__C': 0.1} -> 0.5440 (183s)
+[tune] {'kernel__method': 'tsk', 'kernel__n_topics': 40, 'kernel__text_kernel': 'sk', 'clf__C': 1.0} -> 0.9562 (183s)
+[tune] {'kernel__method': 'tsk', 'kernel__n_topics': 40, 'kernel__text_kernel': 'sk', 'clf__C': 10.0} -> 0.9576 (183s)
+[tune] {'kernel__method': 'tsk', 'kernel__n_topics': 40, 'kernel__text_kernel': 'ssk', 'clf__C': 0.1} -> 0.5501 (232s)
+[tune] {'kernel__method': 'tsk', 'kernel__n_topics': 40, 'kernel__text_kernel': 'ssk', 'clf__C': 1.0} -> 0.9605 (232s)
+[tune] {'kernel__method': 'tsk', 'kernel__n_topics': 40, 'kernel__text_kernel': 'ssk', 'clf__C': 10.0} -> 0.9595 (232s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 20, 'kernel__tau': 0.01, 'clf__C': 0.1} -> 0.6118 (258s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 20, 'kernel__tau': 0.01, 'clf__C': 1.0} -> 0.9614 (258s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 20, 'kernel__tau': 0.01, 'clf__C': 10.0} -> 0.9671 (258s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 20, 'kernel__tau': 0.05, 'clf__C': 0.1} -> 0.6155 (284s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 20, 'kernel__tau': 0.05, 'clf__C': 1.0} -> 0.9614 (284s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 20, 'kernel__tau': 0.05, 'clf__C': 10.0} -> 0.9675 (284s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 50, 'kernel__tau': 0.01, 'clf__C': 0.1} -> 0.4758 (334s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 50, 'kernel__tau': 0.01, 'clf__C': 1.0} -> 0.9619 (334s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 50, 'kernel__tau': 0.01, 'clf__C': 10.0} -> 0.9699 (334s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 50, 'kernel__tau': 0.05, 'clf__C': 0.1} -> 0.4668 (386s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 50, 'kernel__tau': 0.05, 'clf__C': 1.0} -> 0.9586 (386s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 50, 'kernel__tau': 0.05, 'clf__C': 10.0} -> 0.9685 (386s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 100, 'kernel__tau': 0.01, 'clf__C': 0.1} -> 0.4692 (477s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 100, 'kernel__tau': 0.01, 'clf__C': 1.0} -> 0.9581 (477s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 100, 'kernel__tau': 0.01, 'clf__C': 10.0} -> 0.9694 (477s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 100, 'kernel__tau': 0.05, 'clf__C': 0.1} -> 0.4654 (567s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 100, 'kernel__tau': 0.05, 'clf__C': 1.0} -> 0.9416 (567s)
+[tune] {'kernel__method': 'twk', 'kernel__n_topics': 100, 'kernel__tau': 0.05, 'clf__C': 10.0} -> 0.9619 (567s)
+| rank | score | std | params |
+|---|---|---|---|
+| 1 | 0.9798 | 0.0044 | `{"kernel__embedding": "tfidf", "kernel__method": "custom", "kernel__preprocess": "topicstriker", "kernel__text_kernel": "jc", "clf__C": 1.0}` |
+| 2 | 0.9798 | 0.0048 | `{"kernel__embedding": "tfidf", "kernel__method": "custom", "kernel__preprocess": "topicstriker", "kernel__text_kernel": "jc", "clf__C": 10.0}` |
+| 3 | 0.9779 | 0.0048 | `{"kernel__embedding": "tfidf", "kernel__method": "custom", "kernel__preprocess": "topicstriker", "kernel__text_kernel": "sk", "clf__C": 1.0}` |
+| 4 | 0.9779 | 0.0057 | `{"kernel__embedding": "tfidf", "kernel__method": "custom", "kernel__preprocess": "topicstriker", "kernel__text_kernel": "sk", "clf__C": 10.0}` |
+| 5 | 0.9779 | 0.0057 | `{"kernel__embedding": "tfidf", "kernel__method": "custom", "kernel__preprocess": "topicstriker", "kernel__text_kernel": "ssk", "clf__C": 10.0}` |
+| 6 | 0.9774 | 0.0053 | `{"kernel__embedding": "tfidf", "kernel__method": "custom", "kernel__preprocess": "topicstriker", "kernel__text_kernel": "ssk", "clf__C": 1.0}` |
+| 7 | 0.9755 | 0.0046 | `{"kernel__embedding": null, "kernel__method": "custom", "kernel__preprocess": "topicstriker", "kernel__text_kernel": "jc", "clf__C": 10.0}` |
+| 8 | 0.9741 | 0.0039 | `{"kernel__embedding": null, "kernel__method": "custom", "kernel__preprocess": "topicstriker", "kernel__text_kernel": "jc", "clf__C": 1.0}` |
+| 9 | 0.9699 | 0.0075 | `{"kernel__method": "twk", "kernel__n_topics": 50, "kernel__tau": 0.01, "clf__C": 10.0}` |
+| 10 | 0.9694 | 0.0077 | `{"kernel__method": "twk", "kernel__n_topics": 100, "kernel__tau": 0.01, "clf__C": 10.0}` |
+| 11 | 0.9685 | 0.0066 | `{"kernel__method": "twk", "kernel__n_topics": 50, "kernel__tau": 0.05, "clf__C": 10.0}` |
+| 12 | 0.9675 | 0.0064 | `{"kernel__method": "twk", "kernel__n_topics": 20, "kernel__tau": 0.05, "clf__C": 10.0}` |
+| 13 | 0.9671 | 0.0071 | `{"kernel__method": "twk", "kernel__n_topics": 20, "kernel__tau": 0.01, "clf__C": 10.0}` |
+| 14 | 0.9619 | 0.0075 | `{"kernel__method": "twk", "kernel__n_topics": 50, "kernel__tau": 0.01, "clf__C": 1.0}` |
+| 15 | 0.9619 | 0.0064 | `{"kernel__method": "twk", "kernel__n_topics": 100, "kernel__tau": 0.05, "clf__C": 10.0}` |
+done

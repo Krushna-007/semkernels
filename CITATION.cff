@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the paper(s) for the method(s) you use."
+title: "semkernels: kernel methods for semantic text analysis"
+type: software
+version: 0.2.0
+date-released: "2026-12-06"
+license: BSD-3-Clause
+repository-code: "https://github.com/nikhilvc1990/semkernels"
+keywords:
+  - text kernels
+  - string kernels
+  - topic models
+  - semantic text analysis
+  - text classification
+  - scikit-learn
+authors:
+  - family-names: Chandran
+    given-names: Nikhil V.
+    affiliation: "Indian Institute of Information Technology and Management - Kerala; Cochin University of Science and Technology"
+  - family-names: Anoop
+    given-names: V. S.
+  - family-names: Asharaf
+    given-names: S.
+    affiliation: "Kerala University of Digital Sciences, Innovation and Technology"
+references:
+  - type: article
+    title: "TopicStriKer: A topic kernels-powered approach for text classification"
+    authors:
+      - {family-names: Chandran, given-names: Nikhil V.}
+      - {family-names: Anoop, given-names: V. S.}
+      - {family-names: Asharaf, given-names: S.}
+    journal: "Results in Engineering"
+    volume: 17
+    start: 100949
+    year: 2023
+    doi: 10.1016/j.rineng.2023.100949
+  - type: article
+    title: "Semantic text kernels: A hybrid interpretable framework for deep semantic analysis in textual data"
+    authors:
+      - {family-names: Chandran, given-names: Nikhil V.}
+      - {family-names: Anoop, given-names: V. S.}
+      - {family-names: Asharaf, given-names: S.}
+    journal: "Engineering Applications of Artificial Intelligence"
+    volume: 166
+    start: 113568
+    year: 2026
+    doi: 10.1016/j.engappai.2025.113568
+  - type: article
+    title: "Topic-weighted kernels: Text kernels integrating topic weights and deep word embeddings for semantic text analytics"
+    authors:
+      - {family-names: Chandran, given-names: Nikhil V.}
+      - {family-names: Anoop, given-names: V. S.}
+      - {family-names: Asharaf, given-names: S.}
+    journal: "IEEE Access"
+    volume: 13
+    start: 77918
+    end: 77930
+    year: 2025
+    doi: 10.1109/ACCESS.2025.3565816

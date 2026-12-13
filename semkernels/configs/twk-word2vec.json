@@ -1,0 +1,52 @@
+{
+  "name": "twk-word2vec",
+  "description": "TWK Word2Vec: topic term plus cosine Word2Vec (skip-gram, 300-d, 10 + 5 fine-tuning epochs) trained on the training split. Needs semkernels[gensim].",
+  "kernel": {
+    "method": "twk",
+    "preprocess": "twk",
+    "n_topics": 50,
+    "tau": 0.05,
+    "topn": 10,
+    "embedding": "word2vec",
+    "embedding_params": {
+      "vector_size": 300,
+      "window": 5,
+      "min_count": 2,
+      "sg": 1,
+      "epochs": 10,
+      "finetune_epochs": 5
+    }
+  },
+  "classifier": {
+    "type": "svm",
+    "C": 1.0
+  },
+  "cv": {
+    "folds": 5,
+    "seed": 42,
+    "scoring": "f1_weighted"
+  },
+  "tuning": {
+    "cv": 5,
+    "scoring": "f1_weighted",
+    "param_grid": {
+      "kernel__n_topics": [
+        10,
+        20,
+        50,
+        100,
+        250
+      ],
+      "kernel__tau": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "clf__C": [
+        0.1,
+        1.0,
+        10.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semkernels"
+version = "0.2.0"
+description = "Kernel methods for semantic text analysis: Topic String Kernels, Semantic Text Kernels and Topic-Weighted Kernels"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [
+    {name = "Nikhil V. Chandran"},
+    {name = "V. S. Anoop"},
+    {name = "S. Asharaf"},
+]
+maintainers = [{name = "Nikhil V. Chandran"}]
+keywords = ["text kernels", "string kernels", "topic models", "LDA", "semantic text analysis",
+            "text classification", "kernel methods", "scikit-learn", "NLP"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.8",
+    "scikit-learn>=1.1",
+    "numba>=0.56",
+    "nltk>=3.7",
+    "rapidfuzz>=2.0",
+    "xgboost>=1.7.6",
+]
+
+[project.optional-dependencies]
+gensim = ["gensim>=4.3"]
+transformers = ["torch>=2.3", "transformers>=4.56"]
+yaml = ["pyyaml>=6"]
+all = ["gensim>=4.3", "torch>=2.3", "transformers>=4.56", "pyyaml>=6"]
+test = ["pytest>=7", "pytest-cov>=4"]
+docs = ["sphinx>=7", "furo>=2024.1", "myst-parser>=2"]
+dev = ["semkernels[test,docs,gensim,yaml]", "ruff>=0.6", "build>=1", "twine>=5"]
+
+[project.urls]
+Homepage = "https://github.com/nikhilvc1990/semkernels"
+Documentation = "https://nikhilvc1990.github.io/semkernels/"
+Source = "https://github.com/nikhilvc1990/semkernels"
+Issues = "https://github.com/nikhilvc1990/semkernels/issues"
+Changelog = "https://github.com/nikhilvc1990/semkernels/blob/main/CHANGELOG.md"
+
+[project.scripts]
+semkernels = "semkernels.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["semkernels*"]
+
+[tool.setuptools.package-data]
+"semkernels.configs" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["semkernels"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "if __name__ == .__main__.:"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["docs/_build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501", "E741"]

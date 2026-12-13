@@ -1,0 +1,40 @@
+{
+  "name": "stk",
+  "description": "Semantic Text Kernels paper settings: Harry text-example kernel averaged (0.5/0.5) with cosine Word2Vec (300-d, window 5, min count 1, 20 epochs); SVM C=1. Pass BERT [CLS] vectors with embedding='precomputed' or use embedding='transformer' with pooling='cls'.",
+  "kernel": {
+    "method": "stk",
+    "preprocess": "stk",
+    "text_kernel": "jc"
+  },
+  "classifier": {
+    "type": "svm",
+    "C": 1.0
+  },
+  "cv": {
+    "folds": 5,
+    "seed": 42,
+    "scoring": "f1_weighted"
+  },
+  "tuning": {
+    "cv": 5,
+    "scoring": "f1_weighted",
+    "param_grid": {
+      "kernel__text_kernel": [
+        "sk",
+        "ssk",
+        "dsk",
+        "wdk",
+        "oc",
+        "sc",
+        "jc",
+        "bbc",
+        "sdc",
+        "ssc",
+        "skc"
+      ],
+      "clf__C": [
+        1.0
+      ]
+    }
+  }
+}

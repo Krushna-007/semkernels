@@ -1,0 +1,43 @@
+{
+  "name": "twk",
+  "description": "Topic-Weighted Kernel (Base) paper protocol: N_T and tau chosen by inner 5-fold CV over (10, 20, 50, 100, 250) x (0.01, 0.05, 0.1), SVM C grid (0.1, 1, 10), weighted F1.",
+  "kernel": {
+    "method": "twk",
+    "preprocess": "twk",
+    "n_topics": 50,
+    "tau": 0.05,
+    "topn": 10
+  },
+  "classifier": {
+    "type": "svm",
+    "C": 1.0
+  },
+  "cv": {
+    "folds": 5,
+    "seed": 42,
+    "scoring": "f1_weighted"
+  },
+  "tuning": {
+    "cv": 5,
+    "scoring": "f1_weighted",
+    "param_grid": {
+      "kernel__n_topics": [
+        10,
+        20,
+        50,
+        100,
+        250
+      ],
+      "kernel__tau": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "clf__C": [
+        0.1,
+        1.0,
+        10.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "name": "default",
+  "description": "General starting point for any labelled text dataset: a topic-sequence string kernel plus a TF-IDF embedding kernel, SVM. The tuning grid compares the three methods and a few settings; narrow or extend it for your data.",
+  "kernel": {
+    "method": "custom",
+    "preprocess": "topicstriker",
+    "text_kernel": "ssk",
+    "kernel_preset": "harry-example",
+    "embedding": "tfidf",
+    "topic_reduction": false,
+    "n_topics": 20
+  },
+  "classifier": {
+    "type": "svm",
+    "C": 1.0
+  },
+  "cv": {
+    "folds": 10,
+    "seed": 0,
+    "scoring": "accuracy"
+  },
+  "tuning": {
+    "cv": 5,
+    "scoring": "f1_weighted",
+    "param_grid": [
+      {
+        "kernel__method": [
+          "custom"
+        ],
+        "kernel__text_kernel": [
+          "sk",
+          "ssk",
+          "jc"
+        ],
+        "kernel__embedding": [
+          null,
+          "tfidf"
+        ],
+        "clf__C": [
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      {
+        "kernel__method": [
+          "tsk"
+        ],
+        "kernel__n_topics": [
+          10,
+          20,
+          40
+        ],
+        "kernel__text_kernel": [
+          "sk",
+          "ssk"
+        ],
+        "clf__C": [
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      {
+        "kernel__method": [
+          "twk"
+        ],
+        "kernel__n_topics": [
+          10,
+          20,
+          50
+        ],
+        "kernel__tau": [
+          0.01,
+          0.05,
+          0.1
+        ],
+        "clf__C": [
+          0.1,
+          1.0,
+          10.0
+        ]
+      }
+    ]
+  }
+}
