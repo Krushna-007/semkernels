@@ -7,7 +7,7 @@
 
 Kernel methods for semantic text analysis in one installable Python package.
 It brings together the three kernel families from the research of
-N.V. Chandran, V.S. Anoop and S. Asharaf:
+Nikhil V Chandran, based on his thesis 'Kernel Based Approaches for Semantic Text Analysis':
 
 | Method | Class | Idea |
 |---|---|---|
